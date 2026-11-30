@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# Course repository of p5.js exercises. One folder, Assignments/Midterm_Final_HarveyC, is the deployed browser
+# game Wasp Dodge+. Static files, no server, no accounts.
+# Reviews are limited to breaking bugs and serious, realistically exploitable security problems.
+
+language: en-US
+
+reviews:
+  profile: chill
+  poem: false
+  auto_review:
+    enabled: true
+
+  # Not reviewed: lockfiles, build output, generated and vendored code, images and other assets.
+  path_filters:
+    - "!**/libraries/**"
+    - "!**/*.min.js"
+    - "!**/package-lock.json"
+    - "!node_modules/**"
+    - "!**/assets/**"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.gif"
+    - "!**/*.webp"
+    - "!**/*.avif"
+    - "!**/*.ico"
+    - "!**/*.icns"
+    - "!**/*.tiff"
+    - "!**/*.bmp"
+    - "!**/*.svg"
+    - "!**/*.mp3"
+    - "!**/*.wav"
+    - "!**/*.m4a"
+    - "!**/*.ogg"
+    - "!**/*.mp4"
+    - "!**/*.webm"
+    - "!**/*.mov"
+    - "!**/*.pdf"
+    - "!**/*.docx"
+    - "!**/*.pptx"
+    - "!**/*.woff"
+    - "!**/*.woff2"
+    - "!**/*.ttf"
+    - "!**/*.otf"
+
+  path_instructions:
+    - path: "**/*"
+      instructions: |-
+        Comment ONLY on:
+        (1) Bugs that break or will break the system: build failures, crashes, panics, data corruption,
+        deadlocks, wrong results, swallowed errors that hide failures.
+        (2) Serious, realistically exploitable security vulnerabilities that could harm users or the owner:
+        SQL/command/code injection, XSS, broken authentication or access control, exposed or hardcoded secrets,
+        path traversal, SSRF, unsafe deserialization, remote code execution, or anything that lets an attacker
+        steal, change or delete data or take over the system.
+        Stay SILENT on: style, naming, formatting, docs, refactors, performance nitpicks, 'consider'
+        suggestions, generic best practices, theoretical issues with no realistic attack path, and features that
+        collect, record or store data (audio, voice, camera, images, files, memories, logs) when that is what
+        the feature is for. If a finding would not break the system and could not realistically be exploited to
+        hurt someone, do not post it.
+
+    - path: "Assignments/Midterm_Final_HarveyC/sketch.js"
+      instructions: |-
+        Wasp Dodge+, the deployed game. Outside input is the keyboard, touch and a best-time entry in
+        localStorage. Flag:
+        - The stored best time read without validation, so a corrupted value shows NaN or crashes on load.
+        - An exception inside draw() or an input handler: it stops the game for good.
+        - Lives, collision, level or power-up logic that makes a run unwinnable, unloseable or stuck.
+        - A sound or image that fails to load and leaves preload() waiting forever.
+        - Obstacle or power-up arrays that grow without a bound.
+
+    - path: "Assignments/Midterm_Final_HarveyC/index.html"
+      instructions: |-
+        Page shell of the deployed game. p5.js and p5.sound are loaded from jsDelivr with pinned versions. Flag
+        a script loaded unpinned or from a host the owner does not control, and inline scripts that use data
+        from the URL.
+
+    - path: "Assignments/Midterm_Final_HarveyC/design/**"
+      instructions: |-
+        A local script that draws the game's artwork. It is not part of the deployed game. Flag only code that
+        makes it throw.
+
+    - path: "Week */**"
+      instructions: |-
+        Classroom exercises that are not deployed anywhere. Flag only a sketch that cannot run (syntax errors, a
+        missing file it loads) and secrets committed by mistake.
+
+    - path: "**/*.{js,mjs}"
+      instructions: |-
+        JavaScript and TypeScript. Flag:
+        - Promises whose rejection is never handled where that crashes the page or silently drops work.
+        - XSS: innerHTML, insertAdjacentHTML, document.write or dangerouslySetInnerHTML given anything that is
+          not a fixed string.
+        - Injection of untrusted text into URLs, CSS selectors, shell commands or file paths.
+        - eval, new Function, or setTimeout/setInterval called with a string.
